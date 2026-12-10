@@ -5,7 +5,6 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
-  Gift,
   LogOut,
   Menu,
   User,
@@ -200,15 +199,6 @@ export default function Navbar() {
               {user && (
                 <>
                   <Link
-                    href='/rewards'
-                    className={cn(
-                      'font-medium transition-colors',
-                      pathname.startsWith('/rewards') ? 'text-yellow-400' : 'text-white hover:text-yellow-300'
-                    )}
-                  >
-                    Quay thưởng
-                  </Link>
-                  <Link
                     href='/customer-rewards'
                     className={cn(
                       'font-medium transition-colors',
@@ -283,12 +273,6 @@ export default function Navbar() {
                       </p>
                     </div>
                     <DropdownMenuGroup>
-                      <DropdownMenuItem asChild>
-                        <Link href="/rewards" className="cursor-pointer">
-                          <Gift className='mr-2 h-4 w-4 text-orange-600' />
-                          <span>Quay thưởng</span>
-                        </Link>
-                      </DropdownMenuItem>
                       <DropdownMenuItem asChild>
                         <Link href="/customer-rewards" className="cursor-pointer">
                           <Star className='mr-2 h-4 w-4 text-emerald-600' />
@@ -384,13 +368,6 @@ export default function Navbar() {
               </Link>
               {user && (
                 <>
-                  <Link
-                    href='/rewards'
-                    className='block py-2 text-white hover:text-yellow-300 font-medium text-sm transition-colors'
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Quay thưởng
-                  </Link>
                   <Link
                     href='/customer-rewards'
                     className='block py-2 text-white hover:text-yellow-300 font-medium text-sm transition-colors'
