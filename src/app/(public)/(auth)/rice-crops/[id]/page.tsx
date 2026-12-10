@@ -58,10 +58,10 @@ export default function RiceCropDetailPage() {
   if (isLoading) {
     return (
       <div className="space-y-6">
-        {/* Header Skeleton */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Skeleton className="h-10 w-10" />
+        {/* Nút quay lại + Header Skeleton */}
+        <div className="space-y-4">
+          <Skeleton className="h-11 w-[132px]" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <Skeleton className="h-8 w-48" />
@@ -69,8 +69,8 @@ export default function RiceCropDetailPage() {
               </div>
               <Skeleton className="h-5 w-32" />
             </div>
+            <Skeleton className="h-10 w-full sm:w-40" />
           </div>
-          <Skeleton className="h-10 w-full sm:w-40" />
         </div>
 
         {/* Card with Tabs Skeleton */}
@@ -113,12 +113,22 @@ export default function RiceCropDetailPage() {
 
   return (
     <div className="container mx-auto px-4 space-y-6 mt-6 pb-10">
-      {/* Header & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <Button variant="outline" size="icon" onClick={() => router.back()}>
-            <ArrowLeft className="h-4 w-4" />
+      <div className="space-y-4">
+        {/* Nút Quay lại tách riêng một hàng phía trên, kèm chữ để nông dân lớn tuổi dễ nhận biết */}
+        <div className="flex items-center">
+          <Button
+            variant="outline"
+            onClick={() => router.back()}
+            className="h-11 min-w-[132px] gap-2 border-2 px-4 text-base font-semibold [&_svg]:size-5"
+            aria-label="Quay lại trang trước"
+          >
+            <ArrowLeft />
+            Quay lại
           </Button>
+        </div>
+
+        {/* Header & Actions */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-bold">{riceCrop.field_name}</h1>
@@ -130,11 +140,11 @@ export default function RiceCropDetailPage() {
               {riceCrop.season?.name} ({riceCrop.season?.year})
             </p>
           </div>
+          <Button className="w-full sm:w-auto" onClick={() => setIsEditModalOpen(true)}>
+            <Edit className="h-4 w-4 mr-2" />
+            Chỉnh sửa thông tin
+          </Button>
         </div>
-        <Button className="w-full sm:w-auto" onClick={() => setIsEditModalOpen(true)}>
-          <Edit className="h-4 w-4 mr-2" />
-          Chỉnh sửa thông tin
-        </Button>
       </div>
 
       {/* Main Content with Tabs */}

@@ -108,15 +108,19 @@ export default function RiceCropsPage() {
 
   return (
     <div className="container mx-auto py-6 px-4">
-      <div className="flex items-center gap-4 mb-6">
-        <Button 
-          variant="outline" 
-          size="icon" 
-          className="rounded-full shrink-0"
-          onClick={() => router.back()}
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Button>
+      <div className="mb-6 space-y-4">
+        {/* Nút Quay lại riêng một hàng phía trên, kèm chữ để nông dân lớn tuổi dễ nhận biết */}
+        <div className="flex items-center">
+          <Button
+            variant="outline"
+            onClick={() => router.back()}
+            className="h-11 min-w-[132px] gap-2 border-2 px-4 text-base font-semibold [&_svg]:size-5"
+            aria-label="Quay lại trang trước"
+          >
+            <ArrowLeft />
+            Quay lại
+          </Button>
+        </div>
         <div>
           <h1 className="text-2xl md:text-3xl font-bold mb-1">🌾 Quản Lý Canh Tác</h1>
           <p className="text-muted-foreground text-sm">

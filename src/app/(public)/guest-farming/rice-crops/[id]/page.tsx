@@ -80,29 +80,31 @@ export default function GuestRiceCropDetailPage() {
 
   return (
     <div className="container mx-auto py-6 md:py-10 px-4 max-w-7xl">
+      {/* Nút Quay lại riêng một hàng phía trên, kèm chữ để nông dân lớn tuổi dễ nhận biết */}
+      <div className="mb-4 flex items-center">
+        <Button
+          variant="outline"
+          onClick={() => router.push("/guest-farming")}
+          className="h-11 min-w-[132px] gap-2 border-2 px-4 text-base font-semibold [&_svg]:size-5"
+          aria-label="Quay lại danh sách ruộng"
+        >
+          <ArrowLeft />
+          Quay lại
+        </Button>
+      </div>
+
       {/* Premium Navigation Header */}
       <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="flex items-center gap-4">
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            onClick={() => router.push("/guest-farming")}
-            className="rounded-2xl bg-white shadow-sm border border-gray-100 hover:bg-agri-50"
-          >
-            <ArrowLeft className="h-5 w-5 text-gray-600" />
-          </Button>
-          <div>
-            <div className="flex items-center gap-3 mb-1">
-              <h1 className="text-2xl md:text-4xl font-black text-gray-900">{riceCrop.field_name}</h1>
-              
-            </div>
-            {seasonName && (
-              <div className="flex items-center gap-2 text-gray-500 font-medium">
-                 <Calendar className="w-4 h-4" />
-                 <span>{seasonName}</span>
-              </div>
-            )}
+        <div>
+          <div className="flex items-center gap-3 mb-1">
+            <h1 className="text-2xl md:text-4xl font-black text-gray-900">{riceCrop.field_name}</h1>
           </div>
+          {seasonName && (
+            <div className="flex items-center gap-2 text-gray-500 font-medium">
+              <Calendar className="w-4 h-4" />
+              <span>{seasonName}</span>
+            </div>
+          )}
         </div>
 
         <div className="flex gap-3">

@@ -864,17 +864,26 @@ export default function RiceWeighingTool({
         
         {/* Header - Thêm padding-top safe area cho iOS PWA standalone */}
         <div className="bg-[#0b5394] text-white p-3 flex justify-between items-center shadow-xl z-20" style={{ paddingTop: 'max(12px, env(safe-area-inset-top))' }}>
-         <div className="flex items-center gap-1">
-            <Button variant="ghost" size="icon" onClick={handleBackAttempt} className="text-white hover:bg-white/10 rounded-full">
+         <div className="flex items-center gap-1 min-w-0">
+            {/* Nút quay lại/đóng có kèm chữ để nông dân lớn tuổi dễ nhận biết */}
+            <Button
+              variant="ghost"
+              onClick={handleBackAttempt}
+              className="text-white hover:bg-white/10 rounded-full h-10 shrink-0 gap-1 px-2 [&_svg]:size-5"
+              aria-label={step !== "select-crop" ? "Quay lại bước trước" : "Đóng công cụ cân lúa"}
+            >
               {step !== "select-crop" ? <ChevronLeft className="h-6 w-6" /> : <X className="h-6 w-6" />}
+              <span className="text-sm font-bold">
+                {step !== "select-crop" ? "Quay lại" : "Đóng"}
+              </span>
             </Button>
             {step === "weighing" ? (
-              <div className="ml-2 flex items-center gap-3">
-                 <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/30 shadow-inner">
+              <div className="ml-2 flex items-center gap-3 min-w-0">
+                 <div className="w-10 h-10 shrink-0 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/30 shadow-inner">
                     <Scale className="w-6 h-6 text-white" />
                  </div>
-                 <div className="flex flex-col justify-center">
-                    <div className="font-black italic text-sm leading-none uppercase tracking-tighter truncate max-w-[150px]">
+                 <div className="flex flex-col justify-center min-w-0">
+                    <div className="font-black italic text-sm leading-none uppercase tracking-tighter truncate max-w-[130px]">
                       {selectedCropId 
                         ? (isLogin ? onlineCrops : localCrops).find(c => c.id === selectedCropId)?.field_name 
                         : (customCropName.trim() || "Vụ tự do")}
