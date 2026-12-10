@@ -245,7 +245,7 @@ export default function FertilizerCalculatorClient() {
               <Badge variant="success" className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100">
                 Tổng {formatNumber(totals.totalKg)} kg
               </Badge>
-              <Button size="sm" onClick={() => setIngredients((current) => [...current, createIngredient()])}>
+              <Button size="sm" onClick={() => setIngredients((current) => [createIngredient(), ...current])}>
                 <Plus className="h-4 w-4" />
                 Thêm phân
               </Button>
