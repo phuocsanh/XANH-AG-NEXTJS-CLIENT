@@ -12,7 +12,6 @@ import {
   Smartphone,
   Sprout,
   FlaskConical,
-  Gift,
   WalletCards,
 } from "lucide-react"
 import CurrentRiceCropPopup from "./CurrentRiceCropPopup"
@@ -71,32 +70,6 @@ export default function ToolsSection() {
 
         {/* Widgets Grid */}
         <div className='grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-8 pb-8 md:pb-0 mx-auto'>
-          {isLogin && (
-            <Link
-              href='/rewards'
-              className='w-full h-44 sm:h-52 md:h-96 group relative bg-gradient-to-br from-amber-500 via-orange-500 to-red-600 rounded-[1.25rem] md:rounded-[3rem] p-4 sm:p-5 md:p-10 overflow-hidden shadow-2xl hover:scale-[1.02] transition-all duration-500'
-            >
-              <div className='absolute top-0 right-0 w-32 md:w-64 h-32 md:h-64 bg-white/10 rounded-full blur-3xl -translate-y-12 md:-translate-y-20 translate-x-12 md:translate-x-20 group-hover:bg-white/20 transition-all' />
-
-              <div className='relative z-10 flex h-full flex-col justify-between'>
-                <div className='w-10 h-10 md:w-20 md:h-20 bg-white/10 backdrop-blur-xl rounded-xl md:rounded-3xl flex items-center justify-center mb-3 md:mb-8 border border-white/20 group-hover:rotate-12 transition-transform'>
-                  <Gift className='w-5 h-5 md:w-10 md:h-10 text-white' />
-                </div>
-                <h3 className='text-2xl  sm:text-xl md:text-5xl font-black text-white leading-tight'>
-                  Quay <br /> Thưởng
-                </h3>
-                <div className='flex items-center gap-2 text-white font-black text-xs sm:text-sm md:text-lg group-hover:gap-4 transition-all'>
-                  Quay ngay
-                  <ArrowRight className='w-4 h-4 md:w-6 md:h-6 text-accent-gold' />
-                </div>
-              </div>
-
-              <div className='absolute -bottom-10 -right-10 opacity-10 group-hover:opacity-20 transition-opacity'>
-                <Gift className='w-48 md:w-64 h-48 md:h-64 text-white' />
-              </div>
-            </Link>
-          )}
-
           {/* Current Rice Crop Summary Card - NEW */}
           {showCurrentRiceCrop && (
             <div

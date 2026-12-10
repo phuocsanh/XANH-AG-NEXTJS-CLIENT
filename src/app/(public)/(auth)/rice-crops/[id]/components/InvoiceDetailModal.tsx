@@ -125,14 +125,10 @@ export default function InvoiceDetailModal({
                       <TableRow key={index}>
                         <TableCell className="px-1 text-center text-muted-foreground text-[10px]">{index + 1}</TableCell>
                         <TableCell className="px-2 py-2">
+                          {/* Chỉ hiển thị tên thương mại của sản phẩm, không hiển thị thêm tên phụ bên dưới */}
                           <div className="font-medium text-[13px] leading-tight break-words max-w-[150px] sm:max-w-none">
                             {item.product_name || item.product?.trade_name || item.product?.name || 'Sản phẩm'}
                           </div>
-                          {data.source === 'system' && item.product?.name && (item.product_name || item.product?.trade_name) !== item.product?.name && (
-                            <div className="text-[10px] text-muted-foreground italic leading-tight mt-0.5 break-words">
-                              {item.product.name}
-                            </div>
-                          )}
                         </TableCell>
                         <TableCell className="px-1 text-center text-xs whitespace-nowrap">
                           <div className="flex flex-col items-center">
